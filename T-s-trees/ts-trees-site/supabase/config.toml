@@ -1,0 +1,2 @@
+[functions.smooth-responder]
+verify_jwt = false
