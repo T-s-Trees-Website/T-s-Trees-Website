@@ -62,100 +62,6 @@ function saveRequests(requests: QuoteRequest[]) {
   }
 }
 
-const Leaf = ({ size = 25 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 32 32"
-    fill="none"
-    aria-hidden="true"
-  >
-    <path
-      d="M27.7 4.3C12.5 3.5 4.2 9.9 4.2 19.3c0 4.9 3.5 8.3 8.3 8.3 9.4 0 15.8-8.3 15.2-23.3Z"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M7 25c4.4-6.1 9.5-9.3 17.7-13.4"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-const Arrow = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 20 20"
-    fill="none"
-    aria-hidden="true"
-  >
-    <path
-      d="M3 10h13m-5-5 5 5-5 5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-const Icon = ({ type }: { type: "clipboard" | "bell" | "phone" }) => {
-  const paths = {
-    pruning: (
-      <>
-        <path d="M10 18 4 24m4-9 9 9M20 5l7 7-6 6-7-7 6-6Z" />
-        <circle cx="8" cy="16" r="3" />
-        <circle cx="17" cy="25" r="3" />
-      </>
-    ),
-    removal: (
-      <>
-        <path d="M16 5v23M9 13l7-8 7 8M7 20l9-10 9 10M4 28h24" />
-      </>
-    ),
-    other: (
-      <>
-        <path d="M16 4c7 0 12 5 12 12S23 28 16 28 4 23 4 16 9 4 16 4Z" />
-        <path d="M16 11v6m0 4h.01" />
-      </>
-    ),
-    clipboard: (
-      <>
-        <rect x="7" y="6" width="20" height="23" rx="2" />
-        <path d="M12 6V4h10v2M12 14h10m-10 6h10" />
-      </>
-    ),
-    bell: (
-      <>
-        <path d="M7 23h18l-2-3v-6a7 7 0 0 0-14 0v6l-2 3Zm6 4h6" />
-      </>
-    ),
-    phone: (
-      <>
-        <path d="M10 5 6 9c.5 8 9 16.5 17 17l4-4-6-5-3 3a19 19 0 0 1-6-6l3-3-5-6Z" />
-      </>
-    ),
-  };
-  return (
-    <svg
-      className="line-icon"
-      width="30"
-      height="30"
-      viewBox="0 0 32 32"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {paths[type]}
-    </svg>
-  );
-};
-
 export default function Workflow({ owner }: { owner: boolean }) {
   const [requests, setRequests] = useState(() =>
     liveMode ? [] : loadRequests(),
@@ -432,12 +338,12 @@ export default function Workflow({ owner }: { owner: boolean }) {
   return (
     <>
       {owner ? (
-        <main className="owner-main">
+        <main className="tt-workflow owner-main">
           <div className="container">
             <div className="owner-heading">
               <div>
                 <div className="eyebrow">
-                  OWNER VIEW <span className="eyebrow-line" />
+                  Owner dashboard
                 </div>
                 <h1>Request dashboard</h1>
                 <p>Review quote requests and track your next follow-up.</p>
@@ -452,7 +358,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                   className="text-link"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  ← Back to website
+                  Back to website
                 </button>
               </div>
             </div>
@@ -462,9 +368,6 @@ export default function Workflow({ owner }: { owner: boolean }) {
               </div>
             ) : !(liveMode ? session : ownerOpen) ? (
               <div className="owner-gate">
-                <div className="gate-symbol">
-                  <Leaf size={33} />
-                </div>
                 {liveMode ? (
                   <>
                     <h2>Owner sign in</h2>
@@ -517,7 +420,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                       className="button primary"
                       onClick={() => setOwnerOpen(true)}
                     >
-                      Open demo dashboard <Arrow />
+                      Open demo dashboard
                     </button>
                     <span>
                       No live account or sign-in is connected in this prototype.
@@ -528,7 +431,6 @@ export default function Workflow({ owner }: { owner: boolean }) {
             ) : (
               <>
                 <div className="demo-notice">
-                  <span className="notice-dot" />{" "}
                   {liveMode
                     ? "Live owner view · Customer details are restricted to the authorized owner account."
                     : "Demo mode · Requests are saved in this browser only. No email or text alerts are sent."}
@@ -663,7 +565,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                         <div className="detail-top">
                           <div>
                             <span className="section-kicker">
-                              REQUEST DETAILS
+                              Request details
                             </span>
                             <h2>{selected.name}</h2>
                             <span className="detail-ref">{selected.id}</span>
@@ -711,7 +613,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                           </div>
                         </div>
                         <div className="description-box">
-                          <span>WORK DESCRIPTION</span>
+                          <span>Work description</span>
                           <p>{selected.description}</p>
                         </div>
                         <div className="status-editor">
@@ -743,11 +645,11 @@ export default function Workflow({ owner }: { owner: boolean }) {
           </div>
         </main>
       ) : receipt ? (
-        <main className="receipt-main">
+        <main className="tt-workflow receipt-main">
           <div className="container receipt-container">
             <div className="success-mark">✓</div>
             <div className="eyebrow">
-              REQUEST SAVED <span className="eyebrow-line" />
+              Request received
             </div>
             <h1>Your request is in.</h1>
             <p className="receipt-lede">
@@ -758,7 +660,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                 : "In the planned service, Thomas would follow up using the contact information you provided before scheduling an appointment."}
             </p>
             <div className="receipt-card">
-              <span>YOUR REFERENCE NUMBER</span>
+              <span>Your reference number</span>
               <div>
                 <strong>{receipt.id}</strong>
                 <button onClick={copyRef}>
@@ -785,7 +687,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                 onClick={() => window.location.assign("/#owner")}
               >
                 {liveMode ? "View owner dashboard" : "View in owner demo"}{" "}
-                <Arrow />
+
               </button>
               <button
                 className="button outline"
@@ -797,49 +699,22 @@ export default function Workflow({ owner }: { owner: boolean }) {
           </div>
         </main>
       ) : (
-        <main>
+        <main className="tt-workflow">
           <ContactIntro />
           <section className="quote-section section-pad" id="quote">
             <div className="container quote-grid">
               <div className="quote-aside">
-                <div className="eyebrow light">
-                  LET’S GET STARTED <span className="eyebrow-line" />
-                </div>
-                <h2>
-                  Tell us about
-                  <br />
-                  your project.
-                </h2>
-                <p>
-                  A few details help Thomas understand the work before reaching
-                  out.
-                </p>
-                <div className="aside-rule" />
-                <div className="aside-feature">
-                  <Icon type="clipboard" />
-                  <span>
-                    <strong>Simple request</strong>
-                    <small>Just the essentials to get started.</small>
-                  </span>
-                </div>
-                <div className="aside-feature">
-                  <Icon type="bell" />
-                  <span>
-                    <strong>Clear confirmation</strong>
-                    <small>Get a reference number immediately.</small>
-                  </span>
-                </div>
-                <div className="aside-feature">
-                  <Icon type="phone" />
-                  <span>
-                    <strong>Personal follow-up</strong>
-                    <small>Discuss the job before an appointment.</small>
-                  </span>
+                <h2>Get a free estimate</h2>
+                <p>Tell us what needs taking care of. Thomas will get in touch to discuss the work and arrange a visit.</p>
+                <p>Serving homeowners across New York’s Capital Region.</p>
+                <div className="quote-contact">
+                  <h3>Prefer to call?</h3>
+                  <a href="tel:+15182215323">(518) 221-5323</a>
+                  <p>For urgent tree work, please call us directly.</p>
                 </div>
               </div>
               <div className="form-panel">
                 <div className="form-heading">
-                  <span>QUOTE REQUEST</span>
                   <h3>What can we help you with?</h3>
                   <p>
                     Fields marked * are required. Provide a phone number or
@@ -912,7 +787,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                     />
                   </div>
                   <div className="form-divider">
-                    <span>HOW CAN WE REACH YOU?</span>
+                    <span>Contact details</span>
                   </div>
                   <div className="field-pair">
                     <div className="field">
@@ -955,11 +830,11 @@ export default function Workflow({ owner }: { owner: boolean }) {
                     disabled={submitting}
                   >
                     {submitting ? "Saving request…" : "Submit quote request"}{" "}
-                    <Arrow />
+
                   </button>
                   <p className="form-disclaimer">
                     {liveMode
-                      ? "Your contact details are stored for the owner to review. An appointment is not scheduled until Thomas follows up."
+                      ? "Thomas will contact you to discuss your estimate. Submitting this form does not book an appointment."
                       : "Class project prototype: submissions stay in this browser and are not sent to T’s Trees."}
                   </p>
                 </form>

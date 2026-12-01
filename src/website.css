@@ -727,18 +727,6 @@ body {
 .tt-social img {
   filter: brightness(0);
 }
-.quote-section,
-.owner-main,
-.receipt-main {
-  font-family: var(--body);
-}
-.quote-section {
-  background: var(--olive);
-  padding-block: 72px;
-}
-.quote-section .button.primary {
-  background: var(--rust);
-}
 @media (max-width: 1100px) {
   .tt-head-inner {
     gap: 18px;
