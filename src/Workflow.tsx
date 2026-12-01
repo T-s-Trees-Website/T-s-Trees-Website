@@ -342,11 +342,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
           <div className="container">
             <div className="owner-heading">
               <div>
-                <div className="eyebrow">
-                  Owner dashboard
-                </div>
-                <h1>Request dashboard</h1>
-                <p>Review quote requests and track your next follow-up.</p>
+                <h1>Quote requests</h1>
               </div>
               <div className="owner-actions">
                 {liveMode && session && (
@@ -358,7 +354,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                   className="text-link"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Back to website
+                  Back to contact
                 </button>
               </div>
             </div>
@@ -410,31 +406,24 @@ export default function Workflow({ owner }: { owner: boolean }) {
                   </>
                 ) : (
                   <>
-                    <h2>See the owner workflow</h2>
+                    <h2>Request book demo</h2>
                     <p>
-                      This is a demonstration of Thomas’s private dashboard.
-                      Select the button below to explore sample requests or a
-                      request you submitted on this device.
+                      Browse sample jobs and quote requests saved on this device.
                     </p>
                     <button
                       className="button primary"
                       onClick={() => setOwnerOpen(true)}
                     >
-                      Open demo dashboard
+                      Open request book
                     </button>
-                    <span>
-                      No live account or sign-in is connected in this prototype.
-                    </span>
                   </>
                 )}
               </div>
             ) : (
               <>
-                <div className="demo-notice">
-                  {liveMode
-                    ? "Live owner view · Customer details are restricted to the authorized owner account."
-                    : "Demo mode · Requests are saved in this browser only. No email or text alerts are sent."}
-                </div>
+                {!liveMode && (
+                  <p className="demo-notice">Demo requests stay in this browser. Email and text alerts are off.</p>
+                )}
                 {ownerError && (
                   <p className="form-error" role="alert">
                     {ownerError}
@@ -447,25 +436,19 @@ export default function Workflow({ owner }: { owner: boolean }) {
                   <div className="stat-card">
                     <span>All requests</span>
                     <strong>{requests.length}</strong>
-                    <small>
-                      {liveMode
-                        ? "Total saved requests"
-                        : "Total in this browser"}
-                    </small>
+
                   </div>
                   <div className="stat-card">
                     <span>New</span>
                     <strong>
                       {requests.filter((r) => r.status === "New").length}
                     </strong>
-                    <small>Awaiting follow-up</small>
                   </div>
                   <div className="stat-card">
                     <span>Contacted</span>
                     <strong>
                       {requests.filter((r) => r.status === "Contacted").length}
                     </strong>
-                    <small>Conversation started</small>
                   </div>
                   <div className="stat-card">
                     <span>Estimates scheduled</span>
@@ -476,16 +459,12 @@ export default function Workflow({ owner }: { owner: boolean }) {
                         ).length
                       }
                     </strong>
-                    <small>Next visit arranged</small>
                   </div>
                 </div>
                 <div className="dashboard-grid">
                   <section className="request-list" aria-label="Requests">
                     <div className="list-top">
-                      <div>
-                        <h2>Quote requests</h2>
-                        <p>Select a request to see its details.</p>
-                      </div>
+                      <h2>Inbox</h2>
                       <span className="count-pill">{visible.length}</span>
                     </div>
                     <div className="list-controls">
@@ -518,7 +497,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                         value={filter}
                         onChange={(e) => setFilter(e.target.value)}
                       >
-                        <option>All</option>
+                        <option value="All">All statuses</option>
                         <option>New</option>
                         <option>Contacted</option>
                         <option>Estimate scheduled</option>
@@ -530,6 +509,7 @@ export default function Workflow({ owner }: { owner: boolean }) {
                           <button
                             key={r.id}
                             className={`request-item ${selectedId === r.id ? "selected" : ""}`}
+                            aria-pressed={selectedId === r.id}
                             onClick={() => setSelectedId(r.id)}
                           >
                             <span className="item-row">
@@ -628,10 +608,6 @@ export default function Workflow({ owner }: { owner: boolean }) {
                             <option>Estimate scheduled</option>
                           </select>
                         </div>
-                        <p className="detail-note">
-                          Use the contact information above to discuss the work
-                          and arrange an estimate visit if needed.
-                        </p>
                       </>
                     ) : (
                       <div className="empty-detail">
