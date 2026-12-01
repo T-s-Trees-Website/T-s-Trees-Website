@@ -95,8 +95,9 @@ body {
   color: inherit;
   padding: 10px 0;
 }
-.tt-head nav a:hover,
-.tt-head nav button:hover {
+.tt-head nav :is(a, button):is(:hover, :focus-visible),
+.tt-head nav button[aria-expanded="true"] {
+  text-decoration: underline;
   color: var(--rust);
 }
 .tt-head-inner > .tt-actions {
