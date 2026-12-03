@@ -103,7 +103,7 @@ export function Footer() {
           </p>
           <div className="tt-actions">
             <a className="tt-button rust" href={quote}>
-              Book now
+              Request a Quote
             </a>
             <a href="https://www.facebook.com/SaveTheElm/">
               <img src={art.facebook} alt="Facebook" />
